@@ -1,0 +1,18 @@
+### `render.yaml`
+yaml
+services:
+  - type: worker
+    name: jobradar-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DB_PATH
+        value: /data/jobradar.db
+
+disks:
+  - name: jobradar-data
+    mountPath: /data
+    sizeGB: 2
